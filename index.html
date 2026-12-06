@@ -100,5 +100,56 @@ alert("Vui lòng bổ sung thông tin liên hệ của shop!");
 }
 showProducts(items);
 </script>
-</body>
+</body><section id="login" style="background:white;padding:20px;margin:20px auto;max-width:420px;border-radius:12px">
+  <h2 style="color:#d71920;text-align:center">ĐĂNG NHẬP CẬU 3 GAMING</h2>
+  <input id="email" type="email" placeholder="Email đăng nhập" style="width:100%;padding:12px;margin:8px 0">
+  <input id="password" type="password" placeholder="Mật khẩu" style="width:100%;padding:12px;margin:8px 0">
+  <button onclick="login()" style="width:100%;padding:12px;background:#d71920;color:white;border:0;border-radius:7px">
+    ĐĂNG NHẬP
+  </button>
+  <p id="loginMessage"></p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db = supabase.createClient(
+  "https://celcpsolauxcttnibvrd.supabase.co",
+  "sb_publishable_ONUfT6Ewv8Y49WKllpe3Rg_kGTyiFST"
+);
+
+async function login() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("loginMessage");
+
+  message.textContent = "Đang đăng nhập...";
+
+  const { data, error } = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Đăng nhập thất bại: " + error.message;
+    return;
+  }
+
+  const { data: profile, error: profileError } = await db
+    .from("profiles")
+    .select("username, role")
+    .eq("id", data.user.id)
+    .single();
+
+  if (profileError || !profile) {
+    message.textContent = "Không tìm thấy hồ sơ tài khoản.";
+    return;
+  }
+
+  if (profile.role === "admin") {
+    message.textContent = "Đăng nhập Admin thành công!";
+  } else {
+    message.textContent = "Đăng nhập khách hàng thành công!";
+  }
+}
+</script>
 </html>
