@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CẬU 3 GAMING</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f5f5f5;color:#222}
+header{background:#d71920;color:white;padding:20px;text-align:center}
+header h1{margin:0;color:#ffd700;font-size:30px}
+header p{margin:8px 0 0}
+nav{background:#222;padding:13px;text-align:center}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+.hero{background:#fff;padding:30px 15px;text-align:center}
+.hero h2{color:#d71920}
+.search{padding:12px;width:90%;max-width:450px;border:1px solid #ccc;border-radius:8px}
+.container{padding:20px;max-width:1000px;margin:auto}
+.categories{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.categories button{background:#d71920;color:white;border:0;padding:12px 18px;border-radius:8px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-top:20px}
+.product{background:white;border-radius:12px;padding:18px;text-align:center;box-shadow:0 2px 8px #ddd}
+.product h3{color:#d71920}
+.price{font-size:20px;color:#d71920;font-weight:bold}
+.product button,.order{background:#d71920;color:white;border:0;padding:11px 18px;border-radius:7px}
+section{margin-bottom:25px}
+footer{background:#222;color:white;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>CẬU 3 GAMING</h1>
+<p>SHOP GAME UY TÍN - NHANH CHÓNG - AN TOÀN</p>
+</header>
+<nav>
+<a href="#home">Trang chủ</a>
+<a href="#shop">Cửa hàng</a>
+<a href="#services">Dịch vụ</a>
+<a href="#contact">Liên hệ</a>
+</nav>
+<section class="hero" id="home">
+<h2>CHÀO MỪNG ĐẾN VỚI CẬU 3 GAMING</h2>
+<p>Khám phá các sản phẩm và dịch vụ game</p>
+<input class="search" id="search" placeholder="Tìm kiếm sản phẩm..." oninput="filterProducts()">
+</section>
+<div class="container">
+<section id="shop">
+<h2>Danh mục sản phẩm</h2>
+<div class="categories">
+<button onclick="filterCategory('all')">Tất cả</button>
+<button onclick="filterCategory('Free Fire')">Free Fire</button>
+<button onclick="filterCategory('Liên Quân')">Liên Quân</button>
+<button onclick="filterCategory('Roblox')">Roblox</button>
+</div>
+<div class="products" id="products"></div>
+</section>
+<section id="services">
+<h2>Dịch vụ game</h2>
+<div class="product">
+<h3>Dịch vụ game</h3>
+<p>Liên hệ để được tư vấn và báo giá.</p>
+</div>
+</section>
+<section>
+<h2>Đặt hàng</h2>
+<p>Để đặt hàng, hãy liên hệ quản trị viên.</p>
+<button class="order" onclick="contact()">Liên hệ đặt hàng</button>
+</section>
+</div>
+<footer id="contact">
+<h3>CẬU 3 GAMING</h3>
+<p>Website đang trong quá trình hoàn thiện.</p>
+</footer>
+<script>
+const items=[
+{name:"Acc Free Fire",category:"Free Fire",price:"Liên hệ"},
+{name:"Acc Liên Quân",category:"Liên Quân",price:"Liên hệ"},
+{name:"Dịch vụ Roblox",category:"Roblox",price:"Liên hệ"},
+{name:"Dịch vụ Free Fire",category:"Free Fire",price:"Liên hệ"}
+];
+function showProducts(data){
+document.getElementById("products").innerHTML=data.map(p=>`
+<div class="product">
+<h3>${p.name}</h3>
+<p>${p.category}</p>
+<div class="price">${p.price}</div>
+<button onclick="contact()">Mua ngay</button>
+</div>`).join("");
+}
+function filterCategory(c){
+showProducts(c==="all"?items:items.filter(p=>p.category===c));
+}
+function filterProducts(){
+let q=document.getElementById("search").value.toLowerCase();
+showProducts(items.filter(p=>p.name.toLowerCase().includes(q)));
+}
+function contact(){
+alert("Vui lòng bổ sung thông tin liên hệ của shop!");
+}
+showProducts(items);
+</script>
+</body>
+</html>
